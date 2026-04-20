@@ -1,0 +1,17 @@
+.idea/
+**/.idea/
+.env
+**/.env
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+target/
+**/target/
+logs/
+**/logs/
+uploads/
+**/uploads/
+output/
+*.log
+
