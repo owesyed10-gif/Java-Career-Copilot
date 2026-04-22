@@ -1,0 +1,29 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: java-career-copilot-backend
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: false
+
+app:
+  upload-dir: ${APP_UPLOAD_DIR:uploads}
+  auth:
+    cookie-secure: ${APP_AUTH_COOKIE_SECURE:false}
+  email:
+    brevo:
+      enabled: ${BREVO_ENABLED:false}
+      api-key: ${BREVO_API_KEY:}
+      sender-email: ${BREVO_SENDER_EMAIL:noreply@example.com}
+      sender-name: ${BREVO_SENDER_NAME:Java Career Copilot}

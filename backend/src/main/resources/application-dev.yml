@@ -1,0 +1,103 @@
+spring:
+  config:
+    import: optional:file:.env[.properties],optional:file:../.env[.properties]
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/career_copilot}
+    username: ${SPRING_DATASOURCE_USERNAME:}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: false
+  mail:
+    host: ${MAIL_HOST:smtp.163.com}
+    port: ${MAIL_PORT:465}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_AUTH_CODE:}
+    default-encoding: UTF-8
+    properties:
+      mail:
+        smtp:
+          auth: true
+          ssl:
+            enable: true
+          connectiontimeout: 10000
+          timeout: 10000
+          writetimeout: 10000
+
+logging:
+  level:
+    com.example.careercopilot: DEBUG
+    org.springframework.web: INFO
+    org.hibernate.SQL: WARN
+
+app:
+  upload-dir: ${APP_UPLOAD_DIR:uploads}
+  ai:
+    proxy:
+      enabled: ${AI_PROXY_ENABLED:false}
+      host: ${AI_PROXY_HOST:127.0.0.1}
+      port: ${AI_PROXY_PORT:7897}
+  auth:
+    cookie-secure: ${APP_AUTH_COOKIE_SECURE:false}
+  email:
+    dev-log:
+      enabled: ${DEV_EMAIL_ENABLED:true}
+    brevo:
+      enabled: false
+    smtp:
+      enabled: ${SMTP_EMAIL_ENABLED:false}
+      sender-name: ${MAIL_SENDER_NAME:Java Career Copilot}
+  llm:
+    default-provider: ${LLM_DEFAULT_PROVIDER:siliconflow}
+    providers:
+      zhipu:
+        enabled: ${ZHIPU_LLM_ENABLED:true}
+        api-key: ${ZHIPU_API_KEY:}
+        api-base-url: ${ZHIPU_API_BASE_URL:https://open.bigmodel.cn/api/paas/v4}
+        model: ${ZHIPU_MODEL:glm-4-flash}
+        temperature: 0.7
+        max-tokens: 1000
+        chat-completions-path: /chat/completions
+      siliconflow:
+        enabled: ${SILICONFLOW_LLM_ENABLED:true}
+        api-key: ${SILICONFLOW_API_KEY:}
+        api-base-url: ${SILICONFLOW_API_BASE_URL:https://api.siliconflow.cn/v1}
+        model: ${SILICONFLOW_MODEL:Qwen/Qwen2.5-7B-Instruct}
+        temperature: 0.7
+        max-tokens: 1000
+        chat-completions-path: /chat/completions
+      deepseek:
+        enabled: ${DEEPSEEK_LLM_ENABLED:true}
+        api-key: ${DEEPSEEK_API_KEY:}
+        api-base-url: ${DEEPSEEK_API_BASE_URL:https://api.deepseek.com}
+        model: ${DEEPSEEK_MODEL:deepseek-chat}
+        temperature: 0.7
+        max-tokens: 1000
+        chat-completions-path: /chat/completions
+  embedding:
+    default-provider: ${EMBEDDING_DEFAULT_PROVIDER:siliconflow}
+    providers:
+      zhipu:
+        enabled: ${ZHIPU_EMBEDDING_ENABLED:true}
+        api-key: ${ZHIPU_API_KEY:}
+        api-base-url: ${ZHIPU_API_BASE_URL:https://open.bigmodel.cn/api/paas/v4}
+        model: ${ZHIPU_EMBEDDING_MODEL:embedding-2}
+        dimension: ${ZHIPU_EMBEDDING_DIMENSION:1536}
+        embeddings-path: /embeddings
+      siliconflow:
+        enabled: ${SILICONFLOW_EMBEDDING_ENABLED:true}
+        api-key: ${SILICONFLOW_API_KEY:}
+        api-base-url: ${SILICONFLOW_API_BASE_URL:https://api.siliconflow.cn/v1}
+        model: ${SILICONFLOW_EMBEDDING_MODEL:BAAI/bge-m3}
+        dimension: ${SILICONFLOW_EMBEDDING_DIMENSION:1024}
+        embeddings-path: /embeddings
+      deepseek:
+        enabled: ${DEEPSEEK_EMBEDDING_ENABLED:true}
+        api-key: ${DEEPSEEK_API_KEY:}
+        api-base-url: ${DEEPSEEK_API_BASE_URL:https://api.deepseek.com}
+        model: ${DEEPSEEK_EMBEDDING_MODEL:deepseek-embedding}
+        dimension: ${DEEPSEEK_EMBEDDING_DIMENSION:1536}
+        embeddings-path: /v1/embeddings

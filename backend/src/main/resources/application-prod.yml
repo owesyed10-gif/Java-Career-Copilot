@@ -1,0 +1,62 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/career_copilot}
+    username: ${SPRING_DATASOURCE_USERNAME:}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: false
+  mail:
+    host: ${MAIL_HOST:smtp.163.com}
+    port: ${MAIL_PORT:465}
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_AUTH_CODE}
+    default-encoding: UTF-8
+    properties:
+      mail:
+        smtp:
+          auth: true
+          ssl:
+            enable: true
+          connectiontimeout: 10000
+          timeout: 10000
+          writetimeout: 10000
+
+logging:
+  level:
+    root: INFO
+    com.example.careercopilot: INFO
+    org.springframework.web: WARN
+    org.hibernate.SQL: WARN
+
+app:
+  ai:
+    proxy:
+      enabled: ${AI_PROXY_ENABLED:false}
+      host: ${AI_PROXY_HOST:127.0.0.1}
+      port: ${AI_PROXY_PORT:7897}
+  upload-dir: ${APP_UPLOAD_DIR:/data/uploads}
+  auth:
+    cookie-secure: ${APP_AUTH_COOKIE_SECURE:true}
+  email:
+    brevo:
+      enabled: false
+    smtp:
+      enabled: ${SMTP_EMAIL_ENABLED:true}
+      sender-name: ${MAIL_SENDER_NAME:Java Career Copilot}
+  embedding:
+    openai:
+      enabled: ${OPENAI_EMBEDDING_ENABLED:false}
+      api-key: ${OPENAI_API_KEY:}
+      api-base-url: ${OPENAI_API_BASE_URL:https://api.openai.com}
+      model: ${OPENAI_EMBEDDING_MODEL:text-embedding-3-small}
+      dimension: ${OPENAI_EMBEDDING_DIMENSION:1536}
+  llm:
+    openai-compatible:
+      api-key: ${LLM_API_KEY:}
+      api-base-url: ${LLM_API_BASE_URL:https://api.deepseek.com}
+      model: ${LLM_MODEL:deepseek-chat}
+      chat-completions-path: ${LLM_CHAT_COMPLETIONS_PATH:/chat/completions}
