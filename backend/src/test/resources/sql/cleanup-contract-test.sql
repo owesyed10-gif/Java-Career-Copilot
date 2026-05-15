@@ -1,0 +1,13 @@
+DELETE FROM t_career_auth_session;
+DELETE FROM t_career_auth_email_code;
+DELETE FROM t_career_auth_account;
+DELETE FROM t_career_knowledge_chunk;
+DELETE FROM t_career_knowledge_document;
+DELETE FROM t_career_interview_report;
+DELETE FROM t_career_answer_evaluation;
+DELETE FROM t_career_interview_message;
+DELETE FROM t_career_interview_session;
+DELETE FROM t_career_learning_plan;
+DELETE FROM t_career_resume_project;
+DELETE FROM t_career_resume;
+DELETE FROM t_career_user_profile;
